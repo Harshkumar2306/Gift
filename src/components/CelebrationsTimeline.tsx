@@ -152,17 +152,17 @@ export const CelebrationsTimeline: React.FC = () => {
             className="hidden lg:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#C69F76] via-[#B4448A] to-[#8F2868] will-change-transform"
           />
 
-          <div className="space-y-10 sm:space-y-14 lg:space-y-16">
+          <div className="space-y-1 lg:space-y-16">
             <AnimatePresence mode="popLayout">
               {filteredEvents.map((event, idx) => {
                 const isReversed = idx % 2 === 1;
                 return (
+                  <React.Fragment key={event.id}>
                   <motion.article
-                    key={event.id}
                     layout
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative group grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14 items-center"
+                    className="relative group grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-14 items-center"
                   >
                     {/* Center Lotus Node that blooms & turns smoothly on scroll UP and DOWN */}
                     <div
@@ -177,12 +177,12 @@ export const CelebrationsTimeline: React.FC = () => {
                     {/* Living Parallax Artwork Window */}
                     <div className={`relative ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                       <ScrubReveal
-                        yOffset={30}
+                        yOffset={28}
                         xOffset={isReversed ? 26 : -26}
-                        scaleFrom={0.94}
+                        scaleFrom={0.95}
                       >
-                        <div className="overflow-hidden rounded-t-[130px] rounded-b-3xl sm:rounded-t-[160px] border border-[#C69F76]/45 bg-[#F6EDF7] p-2 shadow-[0_22px_50px_-28px_rgba(70,40,65,0.3)]">
-                          <div className="relative aspect-[4/3] overflow-hidden rounded-t-[122px] rounded-b-[20px] sm:rounded-t-[152px]">
+                        <div className="overflow-hidden rounded-t-[96px] rounded-b-3xl sm:rounded-t-[140px] lg:rounded-t-[160px] border border-[#C69F76]/45 bg-[#F6EDF7] p-2 shadow-[0_22px_50px_-28px_rgba(70,40,65,0.3)]">
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-t-[88px] rounded-b-[20px] sm:rounded-t-[132px] lg:rounded-t-[152px]">
                             <ParallaxImageWindow
                               src={IMAGE_MAP[event.imageKey]}
                               alt={event.title}
@@ -306,6 +306,20 @@ export const CelebrationsTimeline: React.FC = () => {
                       </ScrubReveal>
                     </div>
                   </motion.article>
+                  {/* Delicate mobile/tablet scroll-blooming lotus divider connecting each celebration */}
+                  {idx < filteredEvents.length - 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="flex lg:hidden flex-col items-center justify-center py-5 sm:py-7"
+                    >
+                      <span className="h-6 w-px bg-gradient-to-b from-transparent via-[#C69F76]/65 to-[#B4448A]/55" />
+                      <LotusScrollNode className="my-1.5 h-9 w-9 rounded-full border border-[#C69F76]/65 bg-[#FCF8FC] flex items-center justify-center shadow-[0_6px_16px_-6px_rgba(142,41,105,0.28)]">
+                        <LotusMark className="w-4 h-4" />
+                      </LotusScrollNode>
+                      <span className="h-6 w-px bg-gradient-to-b from-[#B4448A]/55 via-[#C69F76]/65 to-transparent" />
+                    </div>
+                  )}
+                  </React.Fragment>
                 );
               })}
             </AnimatePresence>

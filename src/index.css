@@ -52,11 +52,7 @@
     radial-gradient(ellipse 80% 55% at 50% 75%, rgba(232, 212, 245, 0.25) 0%, transparent 68%);
 }
 
-/* Feather watercolor white-ground assets so JPEG edges are 100% invisible */
-.floral-blend {
-  mix-blend-mode: multiply;
-  filter: brightness(1.045) contrast(1.05);
-}
+/* Transparent PNG watercolor sprays render cleanly on every browser & GPU layer */
 
 .bg-silk-sheen {
   background: linear-gradient(

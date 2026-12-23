@@ -483,7 +483,7 @@ export const OpeningCurtain: React.FC<OpeningCurtainProps> = ({
               onClick={handleOpen}
               onKeyDown={handleKeyDown}
               aria-label="Tap the bow to open the wedding invitation"
-              className="pointer-events-auto relative z-30 w-[310px] sm:w-[375px] md:w-[420px] aspect-[860/600] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69F76] rounded-full group cursor-pointer will-change-transform"
+              className="pointer-events-auto relative z-30 w-[280px] sm:w-[375px] md:w-[420px] aspect-[860/600] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69F76] rounded-full group cursor-pointer will-change-transform"
               whileHover={!opening ? { scale: 1.035 } : undefined}
               whileTap={!opening ? { scale: 0.97 } : undefined}
               initial={{ y: 0, rotate: 0 }}
@@ -661,7 +661,7 @@ export const OpeningCurtain: React.FC<OpeningCurtainProps> = ({
 
           {/* Bottom-right "Skip opening" subtle link */}
           <motion.div
-            className="absolute right-4 bottom-4 sm:right-8 sm:bottom-8 z-30"
+            className="absolute right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-8 sm:bottom-8 z-30"
             initial={{ opacity: 0 }}
             animate={{ opacity: opening ? 0 : 1 }}
             transition={{ duration: opening ? 0.25 : 0.7, delay: opening ? 0 : 0.45 }}

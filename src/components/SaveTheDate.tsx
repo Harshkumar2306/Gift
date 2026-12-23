@@ -4,7 +4,7 @@ import { CalendarPlus, ChevronDown, Download, ExternalLink, Heart } from 'lucide
 import { weddingConfig, WeddingEvent } from '../config/weddingConfig';
 import { downloadAllEventsICS, getGoogleCalendarUrl } from '../lib/calendarUtils';
 import { FloralParallax, ScrubReveal, useSmoothProgress } from './ScrollMotion';
-import floralCorner from '../assets/floral-corner.jpg';
+import floralCorner from '../assets/floral-corner.png';
 
 const MONTH_NAMES = [
   'January',
@@ -89,18 +89,18 @@ export const SaveTheDate: React.FC = () => {
       id="save-the-date"
       className="relative z-20 overflow-x-clip bg-gradient-to-b from-[#FCF8FC] via-[#FAF1F8] to-[#F7ECF6] py-20 sm:py-28 pb-28 sm:pb-32 px-5 sm:px-8"
     >
-      {/* Parallax watercolor floral corners gliding smoothly in both scroll directions */}
+      {/* Transparent watercolor floral corners hugging the edges cleanly on phone & desktop */}
       <FloralParallax
         src={floralCorner}
         direction="top-right"
-        intensity={46}
-        className="absolute top-4 -right-12 w-40 sm:w-60 opacity-80"
+        intensity={38}
+        className="absolute -top-2 -right-5 w-28 sm:top-2 sm:-right-8 sm:w-52 md:w-60 opacity-65 sm:opacity-85"
       />
       <FloralParallax
         src={floralCorner}
         direction="bottom-left"
-        intensity={40}
-        className="absolute bottom-4 -left-12 w-36 sm:w-52 opacity-65"
+        intensity={32}
+        className="absolute -bottom-2 -left-5 w-24 sm:bottom-2 sm:-left-8 sm:w-44 md:w-52 opacity-55 sm:opacity-75"
         rotateClass="rotate-180"
       />
 

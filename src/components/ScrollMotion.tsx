@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useScroll,
@@ -6,6 +6,25 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
+
+/** Reactive media-query helper so horizontal editorial sweeps stay desktop-only */
+function useIsDesktop(breakpointPx = 1024): boolean {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia(`(min-width: ${breakpointPx}px)`).matches
+      : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${breakpointPx}px)`);
+    const onChange = (e: MediaQueryListEvent) => setMatches(e.matches);
+    setMatches(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [breakpointPx]);
+
+  return matches;
+}
 
 /** Smooth spring helper tuned for silk-smooth bidirectional scroll motion */
 export function useSmoothProgress(
@@ -81,29 +100,33 @@ export const FloralParallax: React.FC<FloralParallaxProps> = ({
   const ref = useRef<HTMLDivElement | null>(null);
   const smooth = useSmoothProgress(ref, ['start end', 'end start']);
 
+  const isDesktop = useIsDesktop(1024);
+  const scaleAmt = isDesktop ? 1 : 0.62;
   const yRange: [number, number] =
-    direction.startsWith('top') ? [-intensity * 0.65, intensity] : [intensity, -intensity * 0.65];
+    direction.startsWith('top')
+      ? [-intensity * 0.55 * scaleAmt, intensity * scaleAmt]
+      : [intensity * scaleAmt, -intensity * 0.55 * scaleAmt];
   const xRange: [number, number] =
-    direction.endsWith('right') ? [16, -12] : [-16, 12];
+    direction.endsWith('right') ? [14 * scaleAmt, -10 * scaleAmt] : [-14 * scaleAmt, 10 * scaleAmt];
   const rotRange: [number, number] =
-    direction.endsWith('right') ? [-4, 5] : [4, -5];
+    direction.endsWith('right') ? [-3.5, 4.5] : [3.5, -4.5];
 
   const y = useTransform(smooth, [0, 1], yRange);
   const x = useTransform(smooth, [0, 1], xRange);
   const rotate = useTransform(smooth, [0, 1], rotRange);
 
   return (
-    <div ref={ref} className="pointer-events-none select-none absolute inset-0 overflow-hidden mix-blend-multiply" aria-hidden="true">
+    <div ref={ref} className="pointer-events-none select-none absolute inset-0 overflow-x-clip" aria-hidden="true">
       <motion.div
         style={{ y, x, rotate }}
-        className={`mix-blend-multiply will-change-transform ${className}`}
+        className={`will-change-transform ${className}`}
       >
         <img
           src={src}
           alt=""
           loading="eager"
           decoding="async"
-          className={`w-full h-auto brightness-[1.04] contrast-[1.05] ${rotateClass}`}
+          className={`w-full h-auto ${rotateClass}`}
         />
       </motion.div>
     </div>
@@ -134,11 +157,14 @@ export const ScrubReveal: React.FC<ScrubRevealProps> = ({
   scaleFrom = 0.96,
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
+  const isDesktop = useIsDesktop(1024);
+  const effectiveX = isDesktop ? xOffset : 0;
+  const effectiveY = isDesktop ? yOffset : Math.min(yOffset, 24);
   const smooth = useSmoothProgress(ref, ['start end', 'end start']);
 
   // Enter gracefully from 0→0.32, stay serene & crisp through 0.32→0.72, gently drift out 0.72→1
-  const y = useTransform(smooth, [0, 0.3, 0.7, 1], [yOffset, 0, 0, -yOffset * 0.55]);
-  const x = useTransform(smooth, [0, 0.32, 0.7, 1], [xOffset, 0, 0, -xOffset * 0.45]);
+  const y = useTransform(smooth, [0, 0.3, 0.7, 1], [effectiveY, 0, 0, -effectiveY * 0.52]);
+  const x = useTransform(smooth, [0, 0.32, 0.7, 1], [effectiveX, 0, 0, -effectiveX * 0.45]);
   const scale = useTransform(smooth, [0, 0.3, 0.72, 1], [scaleFrom, 1, 1, 0.985]);
   const opacity = useTransform(smooth, [0, 0.2, 0.85, 1], [0.34, 1, 1, 0.92]);
 

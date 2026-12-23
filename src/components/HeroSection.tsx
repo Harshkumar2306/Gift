@@ -161,7 +161,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Bottom Floating Controls matching reference screenshots */}
       <motion.div
-        className="absolute inset-x-0 bottom-6 sm:bottom-8 z-30 flex items-center justify-center gap-4 px-5"
+        className="absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:bottom-8 z-30 flex items-center justify-center gap-4 px-5"
         initial={{ opacity: 0, y: 18 }}
         animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
         transition={{ duration: 0.85, delay: 1.24 }}

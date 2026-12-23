@@ -65,7 +65,7 @@ export const FloatingChrome: React.FC<FloatingChromeProps> = ({
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
-              className="fixed left-3 bottom-3.5 sm:left-6 sm:bottom-6 z-40 glass-pill h-10 w-10 sm:h-12 sm:w-12 rounded-full flex items-center justify-center text-[#5B3654] opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105"
+              className="fixed left-3 bottom-[max(0.875rem,env(safe-area-inset-bottom))] sm:left-6 sm:bottom-6 z-40 glass-pill h-10 w-10 sm:h-12 sm:w-12 rounded-full flex items-center justify-center text-[#5B3654] opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105"
             >
               {isPlaying ? (
                 <span className="flex items-end gap-[2.5px] h-4">
@@ -83,7 +83,7 @@ export const FloatingChrome: React.FC<FloatingChromeProps> = ({
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
-              className="fixed right-3 bottom-3.5 sm:right-6 sm:bottom-6 z-40 flex items-center gap-2 sm:gap-2.5"
+              className="fixed right-3 bottom-[max(0.875rem,env(safe-area-inset-bottom))] sm:right-6 sm:bottom-6 z-40 flex items-center gap-2 sm:gap-2.5"
             >
               <button
                 type="button"

@@ -4,7 +4,7 @@ import { weddingConfig } from '../config/weddingConfig';
 import { copyTextSafely } from '../lib/calendarUtils';
 import { FloralDivider, GaneshaEmblem } from './Ornaments';
 import { FloralParallax, ScrubReveal } from './ScrollMotion';
-import floralCorner from '../assets/floral-corner.jpg';
+import floralCorner from '../assets/floral-corner.png';
 
 interface ShareAndFooterProps {
   onReplayOpening: () => void;
@@ -41,18 +41,18 @@ export const ShareAndFooter: React.FC<ShareAndFooterProps> = ({ onReplayOpening 
   };
 
   return (
-    <footer className="relative overflow-x-clip bg-gradient-to-b from-[#F5EAF6] via-[#EEE0F3] to-[#E5D3EE] pt-20 pb-28 sm:pb-24 px-5 sm:px-8 text-center">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-[#F5EAF6] via-[#EEE0F3] to-[#E5D3EE] pt-20 pb-28 sm:pb-24 px-5 sm:px-8 text-center">
       <FloralParallax
         src={floralCorner}
         direction="top-right"
-        intensity={36}
-        className="absolute -top-6 -right-10 w-36 sm:w-56 opacity-65"
+        intensity={30}
+        className="absolute -top-2 -right-5 w-28 sm:-top-4 sm:-right-8 sm:w-52 md:w-56 opacity-55 sm:opacity-70"
       />
       <FloralParallax
         src={floralCorner}
         direction="bottom-left"
-        intensity={32}
-        className="absolute -bottom-6 -left-10 w-36 sm:w-56 opacity-65"
+        intensity={28}
+        className="absolute -bottom-2 -left-5 w-28 sm:-bottom-4 sm:-left-8 sm:w-52 md:w-56 opacity-55 sm:opacity-70"
         rotateClass="rotate-180"
       />
 

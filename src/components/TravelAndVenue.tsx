@@ -12,7 +12,7 @@ import { copyTextSafely } from '../lib/calendarUtils';
 import { FloralDivider } from './Ornaments';
 import { FloralParallax, ParallaxImageWindow, ScrubReveal } from './ScrollMotion';
 import venueSavoy from '../assets/venue-savoy.jpg';
-import floralCorner from '../assets/floral-corner.jpg';
+import floralCorner from '../assets/floral-corner.png';
 
 export const TravelAndVenue: React.FC = () => {
   const [copiedPhone, setCopiedPhone] = useState(false);
@@ -33,14 +33,14 @@ export const TravelAndVenue: React.FC = () => {
       <FloralParallax
         src={floralCorner}
         direction="top-right"
-        intensity={44}
-        className="absolute -top-6 -right-10 w-36 sm:w-56 opacity-70"
+        intensity={36}
+        className="absolute -top-2 -right-5 w-28 sm:-top-4 sm:-right-8 sm:w-52 md:w-56 opacity-60 sm:opacity-75"
       />
       <FloralParallax
         src={floralCorner}
         direction="bottom-left"
-        intensity={38}
-        className="absolute -bottom-6 -left-10 w-36 sm:w-56 opacity-70"
+        intensity={30}
+        className="absolute -bottom-2 -left-5 w-28 sm:-bottom-4 sm:-left-8 sm:w-52 md:w-56 opacity-60 sm:opacity-75"
         rotateClass="rotate-180"
       />
 

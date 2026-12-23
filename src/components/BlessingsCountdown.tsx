@@ -4,7 +4,7 @@ import { BookOpen } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { FloralDivider, GaneshaEmblem, LotusMark } from './Ornaments';
 import { FloralParallax, ScrubReveal } from './ScrollMotion';
-import floralCorner from '../assets/floral-corner.jpg';
+import floralCorner from '../assets/floral-corner.png';
 import coverDesktop from '../assets/cover-silk-desktop.jpg';
 import coverMobile from '../assets/cover-silk-mobile.jpg';
 
@@ -88,10 +88,10 @@ export const BlessingsCountdown: React.FC = () => {
   const spineOpacity = useTransform(smoothScroll, [0.35, 0.72], [0, 1]);
 
   // Mobile single-page booklet: front cover hinges cleanly from the left spine
-  const mobileCoverRotate = useTransform(smoothMobileScroll, [0.05, 0.82], [0, -162]);
-  const mobileCoverOpacity = useTransform(smoothMobileScroll, [0.48, 0.86], [1, 0]);
-  const mobileBookTiltX = useTransform(smoothMobileScroll, [0, 0.82], [6, 0]);
-  const mobileBookScale = useTransform(smoothMobileScroll, [0, 0.82], [0.95, 1]);
+  const mobileCoverRotate = useTransform(smoothMobileScroll, [0.05, 0.82], [0, -155]);
+  const mobileCoverOpacity = useTransform(smoothMobileScroll, [0.54, 0.88], [1, 0]);
+  const mobileBookTiltX = useTransform(smoothMobileScroll, [0, 0.82], [5, 0]);
+  const mobileBookScale = useTransform(smoothMobileScroll, [0, 0.82], [0.96, 1]);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -135,18 +135,18 @@ export const BlessingsCountdown: React.FC = () => {
       id="blessings"
       className="relative overflow-x-clip bg-gradient-to-b from-[#FCF8FC] via-[#FAF3FA] to-[#FCF8FC] py-20 sm:py-28 px-5 sm:px-8"
     >
-      {/* Mirrored watercolor floral corners drifting smoothly with scroll */}
+      {/* Transparent watercolor floral corners drifting smoothly with scroll */}
       <FloralParallax
         src={floralCorner}
         direction="top-right"
-        intensity={48}
-        className="absolute -top-6 -right-8 w-44 sm:w-64 md:w-72 opacity-85"
+        intensity={40}
+        className="absolute -top-2 -right-5 w-28 sm:-top-5 sm:-right-8 sm:w-56 md:w-72 opacity-60 sm:opacity-85"
       />
       <FloralParallax
         src={floralCorner}
         direction="bottom-left"
-        intensity={42}
-        className="absolute -bottom-6 -left-8 w-40 sm:w-56 md:w-64 opacity-70"
+        intensity={34}
+        className="absolute -bottom-2 -left-5 w-28 sm:-bottom-5 sm:-left-8 sm:w-52 md:w-64 opacity-55 sm:opacity-75"
         rotateClass="rotate-180"
       />
 
