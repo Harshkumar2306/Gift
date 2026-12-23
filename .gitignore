@@ -25,5 +25,5 @@ pnpm-debug.log*
 .idea/
 *.local
 
-# Raw unoptimized source audio (web-optimized copy lives in public/audio/teri-ore.mp3)
-Teri Ore - Various.mp3
+# Raw unoptimized source audio dropped in root (web-optimized copy lives in public/audio/teri-ore.mp3)
+/*.mp3
