@@ -24,3 +24,6 @@ pnpm-debug.log*
 .vscode/
 .idea/
 *.local
+
+# Raw unoptimized source audio (web-optimized copy lives in public/audio/teri-ore.mp3)
+Teri Ore - Various.mp3

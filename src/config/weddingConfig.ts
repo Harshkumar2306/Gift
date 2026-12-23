@@ -51,7 +51,7 @@ export interface WeddingConfig {
   venueSummary: string;
   venueFullAddress: string;
   venueMapUrl: string;
-  /** Optional direct MP3 URL. Leave empty to use the built-in gentle Web Audio bansuri/tanpura melody. */
+  /** Audio track URL (served from public/audio/). Leave empty to use built-in gentle Web Audio melody. */
   customMusicUrl: string;
   /** WhatsApp number with country code, digits only (e.g. '919876543210') for concierge contact */
   rsvpWhatsApp: string;
@@ -91,7 +91,7 @@ export const weddingConfig: WeddingConfig = {
   venueSummary: 'The Savoy Royal Gardens, Mussoorie',
   venueFullAddress: 'Library Bazaar, Gandhi Chowk, Mussoorie, Uttarakhand 248179, India',
   venueMapUrl: 'https://maps.google.com/?q=The+Savoy+Mussoorie+Uttarakhand',
-  customMusicUrl: '',
+  customMusicUrl: '/audio/teri-ore.mp3',
   rsvpWhatsApp: '919876543210',
   conciergeName: 'शर्मा परिवार · अतिथि सत्कार सेवा',
   conciergePhoneDisplay: '+91 98765 43210',

@@ -8,10 +8,52 @@ class WeddingAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private htmlAudio: HTMLAudioElement | null = null;
+  private fadeTimer: number | null = null;
   private droneOscs: OscillatorNode[] = [];
   private melodyTimer: number | null = null;
   private isPlaying = false;
   private noteIndex = 0;
+  private readonly targetVolume = 0.52;
+
+  private clearFade(): void {
+    if (this.fadeTimer !== null) {
+      window.clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+  }
+
+  /** Warm up the audio buffer quietly before the guest taps the bow */
+  public preload(customUrl?: string): void {
+    if (!customUrl || customUrl.trim().length === 0 || typeof window === 'undefined') return;
+    if (!this.htmlAudio) {
+      const audio = new Audio(customUrl);
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0;
+      this.htmlAudio = audio;
+    }
+  }
+
+  private fadeHtmlAudio(toVolume: number, durationMs: number, pauseAfter = false): void {
+    const audio = this.htmlAudio;
+    if (!audio) return;
+    this.clearFade();
+    const startVol = audio.volume;
+    const steps = 16;
+    const stepMs = Math.max(16, Math.round(durationMs / steps));
+    let current = 0;
+    this.fadeTimer = window.setInterval(() => {
+      current += 1;
+      const t = Math.min(1, current / steps);
+      audio.volume = Math.max(0, Math.min(1, startVol + (toVolume - startVol) * t));
+      if (t >= 1) {
+        this.clearFade();
+        if (pauseAfter && !this.isPlaying) {
+          audio.pause();
+        }
+      }
+    }, stepMs);
+  }
 
   // Raga Yaman / serene romantic pentatonic frequencies (Sa Re Ga Pa Dha Sa'...)
   private readonly scale = [
@@ -74,17 +116,31 @@ class WeddingAudioEngine {
 
     if (customUrl && customUrl.trim().length > 0) {
       try {
-        if (!this.htmlAudio) {
-          this.htmlAudio = new Audio(customUrl);
-          this.htmlAudio.loop = true;
-          this.htmlAudio.volume = 0.45;
+        if (!this.htmlAudio || this.htmlAudio.getAttribute('src') !== customUrl) {
+          this.preload(customUrl);
         }
-        void this.htmlAudio.play().catch(() => {
-          this.isPlaying = false;
-        });
+        const audio = this.htmlAudio!;
+        this.clearFade();
+        audio.volume = 0.04;
+        const playPromise = audio.play();
         this.isPlaying = true;
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              if (this.isPlaying) {
+                this.fadeHtmlAudio(this.targetVolume, 1200);
+              }
+            })
+            .catch(() => {
+              this.isPlaying = false;
+              this.clearFade();
+            });
+        } else {
+          this.fadeHtmlAudio(this.targetVolume, 1200);
+        }
         return true;
       } catch {
+        this.isPlaying = false;
         return false;
       }
     }
@@ -172,7 +228,7 @@ class WeddingAudioEngine {
     this.isPlaying = false;
 
     if (this.htmlAudio) {
-      this.htmlAudio.pause();
+      this.fadeHtmlAudio(0, 360, true);
     }
 
     if (this.melodyTimer !== null) {

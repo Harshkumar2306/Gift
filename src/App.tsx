@@ -63,6 +63,11 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [curtainOpen]);
 
+  // Preload the wedding song quietly so it starts instantly on the bow tap
+  useEffect(() => {
+    weddingAudio.preload(weddingConfig.customMusicUrl);
+  }, []);
+
   // Clean up burst timer on unmount
   useEffect(() => {
     return () => {
