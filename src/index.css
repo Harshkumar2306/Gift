@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender-silk: #e8dbf2;
+  --color-lavender-deep: #d5bee8;
+  --color-lavender-mist: #f3edf8;
+  --color-parchment: #fcf8fc;
+  --color-parchment-warm: #f8eff6;
+  --color-blush: #f2c4d7;
+  --color-blush-soft: #fae8ef;
+  --color-berry: #9e3276;
+  --color-berry-dark: #7d225c;
+  --color-berry-light: #be5a98;
+  --color-plum: #462841;
+  --color-plum-soft: #6c4a66;
+  --color-plum-muted: #8b6d85;
+  --color-gold: #c69f76;
+  --color-gold-light: #e2c8a8;
+  --color-gold-deep: #9f754c;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+}
+
+@layer base {
+  html {
+    background-color: #fbf7fc;
+    color: #462841;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Soft silk & parchment seamless background */
+.bg-parchment-texture {
+  background-color: #fcf8fc;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 15% 15%, rgba(235, 217, 244, 0.38) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 50% at 88% 35%, rgba(249, 219, 232, 0.36) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 55% at 50% 75%, rgba(232, 212, 245, 0.25) 0%, transparent 68%);
+}
+
+/* Feather watercolor white-ground assets so JPEG edges are 100% invisible */
+.floral-blend {
+  mix-blend-mode: multiply;
+  filter: brightness(1.045) contrast(1.05);
+}
+
+.bg-silk-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(232, 219, 242, 0.08) 40%,
+    rgba(209, 185, 228, 0.16) 100%
+  );
+}
+
+.font-script-display {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+/* Frosted couture pill button */
+.glass-pill {
+  background: rgba(255, 252, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(198, 159, 118, 0.35);
+  box-shadow:
+    0 10px 30px -10px rgba(70, 40, 65, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-pill:hover {
+  background: rgba(255, 252, 255, 0.9);
+  border-color: rgba(158, 50, 118, 0.35);
+}
+
+/* Subtle luxury sheen on primary berry CTA buttons */
+.btn-royal-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-royal-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 245, 250, 0.28), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-royal-sheen:hover::after {
+  transform: translateX(300%) skewX(-18deg);
+}
+
+/* Gold rose arch double border */
+.arch-card-frame {
+  position: relative;
+  border-radius: 999px 999px 28px 28px;
+  border: 1.5px solid rgba(198, 159, 118, 0.58);
+  background: linear-gradient(180deg, rgba(255, 252, 255, 0.92) 0%, rgba(250, 241, 248, 0.95) 100%);
+  box-shadow:
+    0 24px 60px -24px rgba(102, 54, 93, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.arch-card-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px 999px 22px 22px;
+  border: 1px solid rgba(198, 159, 118, 0.4);
+  pointer-events: none;
+}
+
+/* Wax seal metallic gloss */
+.wax-seal {
+  background:
+    radial-gradient(circle at 32% 28%, #d66eae 0%, #a8377f 42%, #7e205b 88%, #631646 100%);
+  box-shadow:
+    0 10px 22px -6px rgba(99, 22, 70, 0.48),
+    inset 0 2px 5px rgba(255, 214, 238, 0.55),
+    inset 0 -3px 7px rgba(68, 12, 47, 0.55);
+}
+
+/* Woven silk couture belly band — micro-ribbed texture, natural anisotropic sheen, zero cartoon dashes */
+.satin-band {
+  background-color: #9e3f77;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      rgba(55, 10, 38, 0.05) 1px,
+      rgba(55, 10, 38, 0.05) 2px
+    ),
+    linear-gradient(
+      180deg,
+      #7c295b 0%,
+      #a14179 9%,
+      #c6689e 22%,
+      #df93bf 34%,
+      #c96ea3 48%,
+      #9a3b72 70%,
+      #7c2658 88%,
+      #681e4a 100%
+    );
+  box-shadow:
+    0 12px 26px -10px rgba(64, 18, 46, 0.45),
+    0 2px 6px rgba(64, 18, 46, 0.18),
+    inset 0 1px 0 rgba(255, 224, 244, 0.42),
+    inset 0 -1px 0 rgba(62, 12, 42, 0.55);
+}
+
+.satin-band::before,
+.satin-band::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  pointer-events: none;
+}
+
+.satin-band::before {
+  top: 2px;
+  background: linear-gradient(90deg, transparent, rgba(246, 219, 178, 0.42), rgba(255, 240, 248, 0.45), rgba(246, 219, 178, 0.42), transparent);
+}
+
+.satin-band::after {
+  bottom: 2px;
+  background: linear-gradient(90deg, transparent, rgba(226, 188, 138, 0.35), rgba(255, 232, 245, 0.25), rgba(226, 188, 138, 0.35), transparent);
+}
+
+/* Gentle idle animations */
+@keyframes sway-pendulum {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: sway-pendulum 4.2s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3.8s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 3.6s ease-in-out infinite;
+}
+
+.eq-bar-1 { animation: eq-bar 0.9s ease-in-out infinite; }
+.eq-bar-2 { animation: eq-bar 0.65s ease-in-out infinite 0.15s; }
+.eq-bar-3 { animation: eq-bar 0.8s ease-in-out infinite 0.3s; }
+
+/* Heirloom cotton handmade paper & gilded book edges */
+.book-paper-left {
+  background: linear-gradient(
+    90deg,
+    #fdfaf7 0%,
+    #fffdfb 68%,
+    #f6edf2 92%,
+    #e5d3dd 100%
+  );
+}
+
+.book-paper-right {
+  background: linear-gradient(
+    270deg,
+    #fdfaf7 0%,
+    #fffdfb 68%,
+    #f6edf2 92%,
+    #e5d3dd 100%
+  );
+}
+
+.book-paper-single {
+  background: linear-gradient(
+    180deg,
+    #fffdfb 0%,
+    #fcf7fa 55%,
+    #f7eef4 100%
+  );
+}
+
+.book-gilded-edges-right {
+  box-shadow:
+    3px 0 0 #faf4ee,
+    4px 0 0 #d9be98,
+    7px 0 0 #f7efe8,
+    8px 0 0 #d3b58c,
+    11px 0 0 #f5ede6,
+    12px 0 0 #c9a77c,
+    16px 22px 48px -18px rgba(70, 34, 62, 0.28);
+}
+
+.book-gilded-edges-bottom {
+  box-shadow:
+    0 3px 0 #faf4ee,
+    0 4px 0 #d8bc96,
+    0 7px 0 #f5ede6,
+    0 8px 0 #cfa97c,
+    0 24px 52px -20px rgba(70, 34, 62, 0.28);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway,
+  .animate-float-gentle,
+  .animate-shimmer,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars inside horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
