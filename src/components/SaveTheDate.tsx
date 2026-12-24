@@ -87,7 +87,7 @@ export const SaveTheDate: React.FC = () => {
   return (
     <section
       id="save-the-date"
-      className="relative z-20 overflow-x-clip bg-gradient-to-b from-[#FCF8FC] via-[#FAF1F8] to-[#F7ECF6] py-20 sm:py-28 pb-28 sm:pb-32 px-5 sm:px-8"
+      className="relative z-20 overflow-x-clip bg-gradient-to-b from-[#FCF8FC] via-[#FAF1F8] to-[#F7ECF6] pt-16 sm:pt-22 pb-20 sm:pb-24 px-5 sm:px-8"
     >
       {/* Transparent watercolor floral corners hugging the edges cleanly on phone & desktop */}
       <FloralParallax

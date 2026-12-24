@@ -78,10 +78,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
         />
 
-        {/* Seamless bottom melt into parchment background */}
+        {/* Seamless bottom melt into parchment background with crisp contrast for bottom pills */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FCF8FC] via-[#FCF8FC]/55 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#FCF8FC] via-[#FCF8FC]/70 to-transparent"
         />
       </motion.div>
 
@@ -186,7 +186,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <button
           type="button"
           onClick={onExploreClick}
-          className="glass-pill rounded-full px-6 py-2.5 flex items-center gap-2 font-serif italic text-lg text-[#4E2C47] transition-all duration-300 hover:scale-[1.03] animate-float-gentle"
+          className="glass-pill !bg-[#FFF9FD]/88 !border-[#C69F76]/50 rounded-full px-6 py-2.5 flex items-center gap-2 font-serif italic text-lg text-[#42223C] transition-all duration-300 hover:scale-[1.03] animate-float-gentle"
         >
           <span>Our invitation</span>
           <ChevronDown className="w-4 h-4 text-[#9E3276]" />

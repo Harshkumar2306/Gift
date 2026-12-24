@@ -133,20 +133,20 @@ export const BlessingsCountdown: React.FC = () => {
   return (
     <section
       id="blessings"
-      className="relative overflow-x-clip bg-gradient-to-b from-[#FCF8FC] via-[#FAF3FA] to-[#FCF8FC] py-20 sm:py-28 px-5 sm:px-8"
+      className="relative overflow-x-clip bg-gradient-to-b from-[#FCF8FC] via-[#FAF3FA] to-[#FCF8FC] pt-18 sm:pt-24 pb-16 sm:pb-22 px-5 sm:px-8"
     >
-      {/* Transparent watercolor floral corners drifting smoothly with scroll */}
+      {/* Transparent watercolor floral corners drifting smoothly with scroll (tucked clear of tablet book edge!) */}
       <FloralParallax
         src={floralCorner}
         direction="top-right"
         intensity={40}
-        className="absolute -top-2 -right-5 w-28 sm:-top-5 sm:-right-8 sm:w-56 md:w-72 opacity-60 sm:opacity-85"
+        className="absolute -top-2 -right-5 w-28 sm:-top-5 sm:-right-10 sm:w-44 lg:-right-8 lg:w-64 xl:w-72 opacity-60 sm:opacity-80 lg:opacity-85"
       />
       <FloralParallax
         src={floralCorner}
         direction="bottom-left"
         intensity={34}
-        className="absolute -bottom-2 -left-5 w-28 sm:-bottom-5 sm:-left-8 sm:w-52 md:w-64 opacity-55 sm:opacity-75"
+        className="absolute -bottom-2 -left-5 w-28 sm:-bottom-5 sm:-left-10 sm:w-40 lg:-left-8 lg:w-56 xl:w-64 opacity-55 sm:opacity-70 lg:opacity-75"
         rotateClass="rotate-180"
       />
 
@@ -185,7 +185,7 @@ export const BlessingsCountdown: React.FC = () => {
             <div className="w-1/2 pointer-events-none" aria-hidden="true" />
 
             {/* RIGHT OPEN PAGE (stationary base directly beneath the closed front cover) */}
-            <div className="book-paper-right book-gilded-edges-right relative w-1/2 rounded-r-[14px] border-y border-r border-[#C69F76]/55 p-8 lg:p-11 flex flex-col justify-between text-center overflow-hidden">
+            <div className="book-paper-right book-gilded-edges-right relative w-1/2 rounded-r-[14px] border-y border-r border-[#C69F76]/55 p-6 lg:p-11 flex flex-col justify-between text-center overflow-hidden">
               <div className="pointer-events-none absolute inset-3.5 rounded-r-[8px] border border-[#C69F76]/40" />
               <GoldCornerFlourish className="absolute top-5 right-5 rotate-90" />
               <GoldCornerFlourish className="absolute bottom-5 right-5 rotate-180" />
@@ -216,10 +216,10 @@ export const BlessingsCountdown: React.FC = () => {
                   <p className="font-sans text-[0.62rem] tracking-[0.24em] uppercase text-[#9E3276]">
                     The Bride <span className="font-devanagari tracking-normal normal-case text-[0.75rem]">· वधू</span>
                   </p>
-                  <p className="mt-2 font-serif text-[2rem] lg:text-[2.2rem] text-[#462841] leading-tight">
+                  <p className="mt-2 font-serif text-[1.9rem] lg:text-[2.2rem] text-[#462841] leading-tight">
                     {weddingConfig.bride.fullName}
                   </p>
-                  <p className="mt-1.5 font-devanagari text-[0.9rem] text-[#6C4A66] [text-wrap:balance]">
+                  <p className="mt-1.5 font-devanagari text-[0.84rem] lg:text-[0.9rem] text-[#6C4A66] [text-wrap:balance]">
                     {weddingConfig.bride.parents}
                   </p>
                 </div>
@@ -235,20 +235,20 @@ export const BlessingsCountdown: React.FC = () => {
                   <p className="font-sans text-[0.62rem] tracking-[0.24em] uppercase text-[#9E3276]">
                     The Groom <span className="font-devanagari tracking-normal normal-case text-[0.75rem]">· वर</span>
                   </p>
-                  <p className="mt-2 font-serif text-[2rem] lg:text-[2.2rem] text-[#462841] leading-tight">
+                  <p className="mt-2 font-serif text-[1.9rem] lg:text-[2.2rem] text-[#462841] leading-tight">
                     {weddingConfig.groom.fullName}
                   </p>
-                  <p className="mt-1.5 font-devanagari text-[0.9rem] text-[#6C4A66] [text-wrap:balance]">
+                  <p className="mt-1.5 font-devanagari text-[0.84rem] lg:text-[0.9rem] text-[#6C4A66] [text-wrap:balance]">
                     {weddingConfig.groom.parents}
                   </p>
                 </div>
 
-                <p className="mt-2 font-serif italic text-sm tracking-[0.14em] text-[#8E6584]">
+                <p className="mt-2 font-serif italic text-sm tracking-[0.14em] text-[#7A5471]">
                   {weddingConfig.displayDate} &middot; {weddingConfig.city}
                 </p>
               </div>
 
-              <p className="relative z-10 mt-5 font-serif italic text-xs tracking-[0.22em] text-[#A28199]">
+              <p className="relative z-10 mt-5 font-serif italic text-xs tracking-[0.22em] text-[#8F6E87]">
                 ✦ &nbsp; ii &nbsp; ✦
               </p>
             </div>
@@ -294,7 +294,7 @@ export const BlessingsCountdown: React.FC = () => {
               transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
             >
               {/* OUTER FRONT COVER (0deg — embroidered lavender raw silk + gold foil embossed monogram) */}
-              <div className="backface-hidden absolute inset-0 rounded-r-[16px] overflow-hidden border border-[#C69F76]/70 bg-[#E6D8F2] shadow-[18px_22px_48px_-18px_rgba(68,30,60,0.34)] flex flex-col items-center justify-between p-9">
+              <div className="backface-hidden absolute inset-0 rounded-r-[16px] overflow-hidden border border-[#C69F76]/70 bg-[#E6D8F2] shadow-[18px_22px_48px_-18px_rgba(68,30,60,0.34)] flex flex-col items-center justify-between p-6 lg:p-9">
                 <img
                   src={coverDesktop}
                   alt=""
@@ -339,35 +339,35 @@ export const BlessingsCountdown: React.FC = () => {
                 </div>
               </div>
 
-              {/* INSIDE LEFT PAGE (180deg — flips cleanly into view right next to the Right Page!) */}
+              {/* INSIDE LEFT PAGE (180deg — matching gilded edges & balanced tablet typography!) */}
               <div
-                className="backface-hidden book-paper-left absolute inset-0 rounded-l-[14px] overflow-hidden border-y border-l border-[#C69F76]/55 p-8 lg:p-11 flex flex-col justify-between text-center shadow-[-14px_24px_48px_-22px_rgba(70,34,62,0.24)]"
+                className="backface-hidden book-paper-left book-gilded-edges-left absolute inset-0 rounded-l-[14px] overflow-hidden border-y border-l border-[#C69F76]/55 p-6 lg:p-11 flex flex-col justify-between text-center"
                 style={{ transform: 'rotateY(180deg)' }}
               >
                 <div className="pointer-events-none absolute inset-3.5 rounded-l-[8px] border border-[#C69F76]/40" />
                 <GoldCornerFlourish className="absolute top-5 left-5" />
                 <GoldCornerFlourish className="absolute bottom-5 left-5 -rotate-90" />
 
-                <div className="relative z-10 flex flex-col justify-center flex-1 px-2">
+                <div className="relative z-10 flex flex-col justify-center flex-1 px-1 lg:px-2">
                   <p className="font-devanagari text-xs tracking-[0.12em] text-[#9E3276]">
                     सादर आमंत्रण
                   </p>
 
-                  <h2 className="mt-3 font-serif font-normal text-[2.2rem] lg:text-[2.6rem] leading-[1.12] text-[#4A2B45]">
+                  <h2 className="mt-3 font-serif font-normal text-[1.75rem] lg:text-[2.6rem] leading-[1.12] text-[#4A2B45]">
                     A Celebration of{' '}
-                    <span className="block font-script-display text-[#9E3276] text-[1.24em] font-normal mt-0.5 leading-[0.95]">
+                    <span className="block font-script-display text-[#9E3276] text-[1.24em] font-normal mt-0.5 leading-[0.95] whitespace-nowrap">
                       Love &amp; Togetherness
                     </span>
                   </h2>
 
-                  <FloralDivider className="w-40 my-5" />
+                  <FloralDivider className="w-36 lg:w-40 my-4 lg:my-5" />
 
-                  <p className="font-devanagari text-[0.98rem] lg:text-[1.04rem] leading-[1.9] text-[#553850] text-center [text-wrap:balance]">
+                  <p className="font-devanagari text-[0.88rem] lg:text-[1.04rem] leading-[1.82] lg:leading-[1.9] text-[#553850] text-center [text-wrap:balance]">
                     {weddingConfig.welcomeNote}
                   </p>
                 </div>
 
-                <p className="relative z-10 mt-5 font-serif italic text-xs tracking-[0.22em] text-[#A28199]">
+                <p className="relative z-10 mt-5 font-serif italic text-xs tracking-[0.22em] text-[#8F6E87]">
                   ✦ &nbsp; i &nbsp; ✦
                 </p>
               </div>

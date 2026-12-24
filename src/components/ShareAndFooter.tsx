@@ -41,7 +41,7 @@ export const ShareAndFooter: React.FC<ShareAndFooterProps> = ({ onReplayOpening 
   };
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-[#F5EAF6] via-[#EEE0F3] to-[#E5D3EE] pt-20 pb-28 sm:pb-24 px-5 sm:px-8 text-center">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-[#F5EAF6] via-[#EEE0F3] to-[#E5D3EE] pt-14 sm:pt-18 pb-24 sm:pb-20 px-5 sm:px-8 text-center">
       <FloralParallax
         src={floralCorner}
         direction="top-right"

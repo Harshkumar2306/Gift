@@ -28,7 +28,7 @@ export const TravelAndVenue: React.FC = () => {
   return (
     <section
       id="venue"
-      className="relative overflow-x-clip bg-gradient-to-b from-[#F7ECF6] via-[#FCF8FC] to-[#F5EAF6] py-20 sm:py-28 px-5 sm:px-8"
+      className="relative overflow-x-clip bg-gradient-to-b from-[#F7ECF6] via-[#FCF8FC] to-[#F5EAF6] pt-16 sm:pt-22 pb-12 sm:pb-16 px-5 sm:px-8"
     >
       <FloralParallax
         src={floralCorner}

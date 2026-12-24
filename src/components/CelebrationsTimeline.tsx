@@ -98,7 +98,7 @@ export const CelebrationsTimeline: React.FC = () => {
   return (
     <section
       id="celebrations"
-      className="relative overflow-x-clip bg-gradient-to-b from-[#F7ECF6] via-[#FCF8FC] to-[#F7ECF6] py-20 sm:py-28 px-5 sm:px-8"
+      className="relative overflow-x-clip bg-gradient-to-b from-[#F7ECF6] via-[#FCF8FC] to-[#F7ECF6] pt-14 sm:pt-20 pb-16 sm:pb-22 px-5 sm:px-8"
     >
       <div className="max-w-6xl mx-auto">
         <ScrubReveal yOffset={26} scaleFrom={0.97} className="text-center max-w-2xl mx-auto">
@@ -358,16 +358,16 @@ export const CelebrationsTimeline: React.FC = () => {
                   alt={detailEvent.title}
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3B1E36]/60 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2C1327]/84 via-[#3B1E36]/38 to-transparent" />
                 <button
                   type="button"
                   onClick={() => setDetailEvent(null)}
                   aria-label="Close details"
-                  className="absolute top-4 right-4 h-9 w-9 rounded-full bg-white/85 backdrop-blur-sm flex items-center justify-center text-[#4A2B45] hover:bg-white transition"
+                  className="absolute top-4 right-4 h-9 w-9 rounded-full bg-white/88 backdrop-blur-sm flex items-center justify-center text-[#4A2B45] hover:bg-white transition shadow-sm"
                 >
                   <X className="w-4 h-4" />
                 </button>
-                <div className="absolute bottom-4 left-6 right-6 text-white">
+                <div className="absolute bottom-4 left-6 right-6 text-white drop-shadow-[0_2px_10px_rgba(24,8,20,0.55)]">
                   <p className="font-devanagari text-sm opacity-90">{detailEvent.hindiTitle}</p>
                   <h3 id="event-modal-title" className="font-serif text-3xl leading-tight">
                     {detailEvent.title}

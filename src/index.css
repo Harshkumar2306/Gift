@@ -256,6 +256,17 @@
   );
 }
 
+.book-gilded-edges-left {
+  box-shadow:
+    -3px 0 0 #faf4ee,
+    -4px 0 0 #d9be98,
+    -7px 0 0 #f7efe8,
+    -8px 0 0 #d3b58c,
+    -11px 0 0 #f5ede6,
+    -12px 0 0 #c9a77c,
+    -16px 22px 48px -18px rgba(70, 34, 62, 0.28);
+}
+
 .book-gilded-edges-right {
   box-shadow:
     3px 0 0 #faf4ee,
