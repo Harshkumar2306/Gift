@@ -338,7 +338,7 @@ export const SaveTheDate: React.FC = () => {
                   }}
                   className="w-full flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-serif text-[#462841] hover:bg-[#F7ECF7] transition-colors text-left"
                 >
-                  <span>Apple / Outlook (.ics — All 4 Events)</span>
+                  <span>Apple / Outlook (.ics — All {weddingConfig.events.length} Events)</span>
                   <Download className="w-3.5 h-3.5 text-[#9E3276]" />
                 </button>
               </motion.div>

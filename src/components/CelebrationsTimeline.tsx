@@ -18,12 +18,14 @@ import {
   ParallaxImageWindow,
   ScrubReveal,
 } from './ScrollMotion';
+import tilakImg from '../assets/event-tilak.jpg';
 import haldiImg from '../assets/event-haldi.jpg';
 import mehndiImg from '../assets/event-mehndi.jpg';
 import sangeetImg from '../assets/event-sangeet.jpg';
 import weddingImg from '../assets/event-wedding.jpg';
 
 const IMAGE_MAP: Record<WeddingEvent['imageKey'], string> = {
+  tilak: tilakImg,
   haldi: haldiImg,
   mehndi: mehndiImg,
   sangeet: sangeetImg,
@@ -120,7 +122,7 @@ export const CelebrationsTimeline: React.FC = () => {
                   key={String(tab.id)}
                   type="button"
                   onClick={() => setActiveDay(tab.id)}
-                  className={`relative whitespace-nowrap rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-serif text-[0.95rem] sm:text-base transition-colors ${
+                  className={`relative whitespace-nowrap rounded-full px-3 sm:px-5 py-1.5 sm:py-2 font-serif text-[0.9rem] sm:text-base transition-colors ${
                     isActive ? 'text-white' : 'text-[#5C3D57] hover:text-[#9E3276]'
                   }`}
                 >
