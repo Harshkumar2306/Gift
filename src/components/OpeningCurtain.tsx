@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence, animate, useMotionValue, useTransform } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, animate, useMotionValue } from 'framer-motion';
 import { weddingConfig } from '../config/weddingConfig';
 import { GaneshaEmblem } from './Ornaments';
+import { SilkRibbonRow } from './SilkRibbonRow';
 import coverMobile from '../assets/cover-silk-mobile.jpg';
 import coverDesktop from '../assets/cover-silk-desktop.jpg';
 import bowTailLeft from '../assets/bow-tail-left.png';
@@ -16,24 +17,6 @@ interface OpeningCurtainProps {
   onStartOpen: () => void;
   onComplete: () => void;
   onSkip: () => void;
-}
-
-/** Generate delicate real-proportion micro-pearl coordinates along a smooth catenary arc */
-function samplePearls(
-  p0: [number, number],
-  p1: [number, number],
-  p2: [number, number],
-  count: number
-): Array<{ x: number; y: number; r: number }> {
-  const pts: Array<{ x: number; y: number; r: number }> = [];
-  for (let i = 0; i <= count; i++) {
-    const t = i / count;
-    const inv = 1 - t;
-    const x = inv * inv * p0[0] + 2 * inv * t * p1[0] + t * t * p2[0];
-    const y = inv * inv * p0[1] + 2 * inv * t * p1[1] + t * t * p2[1];
-    pts.push({ x, y, r: 2.3 + Math.sin(t * Math.PI) * 0.55 });
-  }
-  return pts;
 }
 
 const SHIMMER_SPECKS = Array.from({ length: 14 }, (_, i) => {
@@ -67,45 +50,13 @@ export const OpeningCurtain: React.FC<OpeningCurtainProps> = ({
 }) => {
   const [opening, setOpening] = useState(false);
   const timerRef = useRef<number | null>(null);
-  const pullAnimRef = useRef<ReturnType<typeof animate> | null>(null);
+  const animRefs = useRef<Array<ReturnType<typeof animate>>>([]);
 
-  // Continuous cloth-pull progress (0 = straight taut ribbon, 1 = deep pulled-down V-swag!)
+  // Independent silky motion values driving the Retina SilkRibbonRow canvas at 60-120fps!
   const pullProgress = useMotionValue(0);
-
-  // Morph SVG ribbon paths smoothly from dead-straight horizontal -> deep pulled-down V-swag!
-  const leftRibbonPath = useTransform(pullProgress, (p) => {
-    const outerTop = 31 - p * 5;
-    const outerBot = 65 - p * 5;
-    const midTop = 31 + p * 12;
-    const midBot = 65 + p * 12;
-    const innerTop = 31 + p * 36;
-    const innerBot = 65 + p * 36;
-    return `M-12 ${outerTop} Q300 ${midTop} 608 ${innerTop} L608 ${innerBot} Q300 ${midBot} -12 ${outerBot} Z`;
-  });
-
-  const leftRibbonSheenPath = useTransform(pullProgress, (p) => {
-    const outerY = 39 - p * 5;
-    const midY = 39 + p * 12;
-    const innerY = 39 + p * 36;
-    return `M-12 ${outerY} Q300 ${midY} 608 ${innerY}`;
-  });
-
-  const rightRibbonPath = useTransform(pullProgress, (p) => {
-    const outerTop = 31 - p * 5;
-    const outerBot = 65 - p * 5;
-    const midTop = 31 + p * 12;
-    const midBot = 65 + p * 12;
-    const innerTop = 31 + p * 36;
-    const innerBot = 65 + p * 36;
-    return `M-8 ${innerTop} Q300 ${midTop} 612 ${outerTop} L612 ${outerBot} Q300 ${midBot} -8 ${innerBot} Z`;
-  });
-
-  const rightRibbonSheenPath = useTransform(pullProgress, (p) => {
-    const outerY = 39 - p * 5;
-    const midY = 39 + p * 12;
-    const innerY = 39 + p * 36;
-    return `M-8 ${innerY} Q300 ${midY} 612 ${outerY}`;
-  });
+  const retractProgress = useMotionValue(0);
+  const pearlSagProgress = useMotionValue(0);
+  const rowOpacity = useMotionValue(1);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -116,39 +67,41 @@ export const OpeningCurtain: React.FC<OpeningCurtainProps> = ({
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
-      if (pullAnimRef.current) {
-        pullAnimRef.current.stop();
-      }
+      animRefs.current.forEach((a) => a.stop());
+      animRefs.current = [];
     };
   }, [isOpen]);
-
-  const pearlsLeftUpper = useMemo(
-    () => samplePearls([-8, 22], [235, 86], [568, 26], 42),
-    []
-  );
-  const pearlsLeftLower = useMemo(
-    () => samplePearls([-8, 32], [295, 108], [568, 34], 45),
-    []
-  );
-  const pearlsRightUpper = useMemo(
-    () => samplePearls([1208, 22], [965, 86], [632, 26], 42),
-    []
-  );
-  const pearlsRightLower = useMemo(
-    () => samplePearls([1208, 32], [905, 108], [632, 34], 45),
-    []
-  );
 
   const handleOpen = () => {
     if (opening) return;
     setOpening(true);
     onStartOpen();
 
-    // Smooth physical cloth-pull down curve (0 -> 1 over 0.46s with velvet ease!)
-    pullAnimRef.current = animate(pullProgress, 1, {
-      duration: 0.46,
-      ease: [0.34, 1.15, 0.56, 1],
-    });
+    // Orchestrated real-cloth physics sequence:
+    // 1) Immediate soft downward V-swag pull (0.00 -> 0.48s)
+    // 2) Delayed gravity sag on both pearl swags (0.06 -> 0.64s)
+    // 3) Smooth retraction left & right off-screen as silk doors part (0.38 -> 1.26s)
+    animRefs.current = [
+      animate(pullProgress, 1, {
+        duration: 0.48,
+        ease: [0.32, 1.08, 0.52, 1],
+      }),
+      animate(pearlSagProgress, 1, {
+        duration: 0.64,
+        delay: 0.06,
+        ease: [0.22, 1, 0.36, 1],
+      }),
+      animate(retractProgress, 1, {
+        duration: 0.88,
+        delay: 0.38,
+        ease: [0.22, 1, 0.36, 1],
+      }),
+      animate(rowOpacity, 0, {
+        duration: 0.46,
+        delay: 0.82,
+        ease: 'easeOut',
+      }),
+    ];
 
     timerRef.current = window.setTimeout(() => {
       onComplete();
@@ -333,129 +286,15 @@ export const OpeningCurtain: React.FC<OpeningCurtainProps> = ({
             </motion.p>
           </motion.div>
 
-          {/* CENTER: STRAIGHT TAUT SATIN RIBBON -> PULLS DOWN INTO DEEP V-SWAG ON TAP! */}
-          <div className="absolute inset-x-0 top-[52%] sm:top-[53%] -translate-y-1/2 z-30 flex items-center justify-center pointer-events-none">
-            {/* Draped natural double micro-pearl cords lagging softly downward under pull */}
-            <motion.svg
-              viewBox="0 0 1200 130"
-              preserveAspectRatio="xMidYMid slice"
-              className="absolute inset-x-0 top-1/2 -translate-y-[6px] w-full h-[108px] sm:h-[130px] overflow-visible will-change-transform"
-              initial={{ opacity: 1, y: 0, scaleY: 1 }}
-              animate={
-                opening
-                  ? { opacity: [1, 1, 0], y: [0, 26, 54], scaleY: [1, 1.12, 1.24] }
-                  : { opacity: 1, y: 0, scaleY: 1 }
-              }
-              transition={{ duration: 0.96, delay: opening ? 0.08 : 0, times: [0, 0.45, 1], ease: silkEase }}
-            >
-              <defs>
-                <radialGradient id="pearlSphere" cx="34%" cy="30%" r="68%">
-                  <stop offset="0%" stopColor="#FFFFFF" />
-                  <stop offset="52%" stopColor="#F8EFE8" />
-                  <stop offset="100%" stopColor="#CBB0BA" />
-                </radialGradient>
-              </defs>
-              <g fill="none" stroke="rgba(255,248,242,0.52)" strokeWidth="0.9">
-                <path d="M-8 22 Q235 86 568 26" />
-                <path d="M-8 32 Q295 108 568 34" />
-                <path d="M1208 22 Q965 86 632 26" />
-                <path d="M1208 32 Q905 108 632 34" />
-              </g>
-              <g>
-                {[
-                  ...pearlsLeftUpper,
-                  ...pearlsLeftLower,
-                  ...pearlsRightUpper,
-                  ...pearlsRightLower,
-                ].map((pt, i) => (
-                  <g key={i}>
-                    <circle cx={pt.x} cy={pt.y + 2} r={pt.r} fill="rgba(72,28,58,0.2)" />
-                    <circle cx={pt.x} cy={pt.y} r={pt.r} fill="url(#pearlSphere)" />
-                    <circle cx={pt.x - 0.65} cy={pt.y - 0.65} r={pt.r * 0.25} fill="#FFFFFF" opacity="0.94" />
-                  </g>
-                ))}
-              </g>
-            </motion.svg>
-
-            {/* Left Satin Ribbon Band — morphs straight -> pulled V-swag -> slides smoothly off-screen! */}
-            <div className="pointer-events-none absolute left-0 right-1/2 top-1/2 -translate-y-1/2 h-[116px]">
-              <motion.svg
-                viewBox="0 0 600 96"
-                preserveAspectRatio="none"
-                className="h-full w-full overflow-visible will-change-transform"
-                initial={{ x: '0%', opacity: 1 }}
-                animate={
-                  opening
-                    ? { x: ['0%', '0%', '-108%'], opacity: [1, 1, 0.1] }
-                    : { x: '0%', opacity: 1 }
-                }
-                transition={{ duration: 1.18, times: [0, 0.36, 1], ease: silkEase }}
-              >
-                <defs>
-                  <linearGradient id="archedSilkL" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#A64682" />
-                    <stop offset="18%" stopColor="#E191C3" />
-                    <stop offset="40%" stopColor="#F5CBE6" />
-                    <stop offset="68%" stopColor="#C96AA5" />
-                    <stop offset="100%" stopColor="#8E306B" />
-                  </linearGradient>
-                  <filter id="ribbonDropL" x="-10%" y="-30%" width="120%" height="180%">
-                    <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#5C1F48" floodOpacity="0.24" />
-                  </filter>
-                </defs>
-                <motion.path
-                  d={leftRibbonPath}
-                  fill="url(#archedSilkL)"
-                  filter="url(#ribbonDropL)"
-                />
-                <motion.path
-                  d={leftRibbonSheenPath}
-                  fill="none"
-                  stroke="rgba(255,244,252,0.58)"
-                  strokeWidth="3.5"
-                />
-              </motion.svg>
-            </div>
-
-            {/* Right Satin Ribbon Band — morphs straight -> pulled V-swag -> slides smoothly off-screen! */}
-            <div className="pointer-events-none absolute left-1/2 right-0 top-1/2 -translate-y-1/2 h-[116px]">
-              <motion.svg
-                viewBox="0 0 600 96"
-                preserveAspectRatio="none"
-                className="h-full w-full overflow-visible will-change-transform"
-                initial={{ x: '0%', opacity: 1 }}
-                animate={
-                  opening
-                    ? { x: ['0%', '0%', '108%'], opacity: [1, 1, 0.1] }
-                    : { x: '0%', opacity: 1 }
-                }
-                transition={{ duration: 1.18, times: [0, 0.36, 1], ease: silkEase }}
-              >
-                <defs>
-                  <linearGradient id="archedSilkR" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#A64682" />
-                    <stop offset="18%" stopColor="#E191C3" />
-                    <stop offset="40%" stopColor="#F5CBE6" />
-                    <stop offset="68%" stopColor="#C96AA5" />
-                    <stop offset="100%" stopColor="#8E306B" />
-                  </linearGradient>
-                  <filter id="ribbonDropR" x="-10%" y="-30%" width="120%" height="180%">
-                    <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#5C1F48" floodOpacity="0.24" />
-                  </filter>
-                </defs>
-                <motion.path
-                  d={rightRibbonPath}
-                  fill="url(#archedSilkR)"
-                  filter="url(#ribbonDropR)"
-                />
-                <motion.path
-                  d={rightRibbonSheenPath}
-                  fill="none"
-                  stroke="rgba(255,244,252,0.58)"
-                  strokeWidth="3.5"
-                />
-              </motion.svg>
-            </div>
+          {/* CENTER: SEAMLESS WOVEN SATIN RIBBON ROW + DOUBLE PEARL SWAGS + REALISTIC STUDIO BOW */}
+          <div className="absolute inset-x-0 top-[51.5%] sm:top-[52.5%] -translate-y-1/2 z-30 flex items-center justify-center pointer-events-none">
+            {/* Full-bleed Retina canvas: color-matched woven satin ribbon + tightly beaded pearl cords */}
+            <SilkRibbonRow
+              pullProgress={pullProgress}
+              retractProgress={retractProgress}
+              pearlSagProgress={pearlSagProgress}
+              rowOpacity={rowOpacity}
+            />
 
             {/* Delicate champagne-gold shimmer motes releasing when the pulled knot gives way */}
             {opening && (
@@ -477,169 +316,166 @@ export const OpeningCurtain: React.FC<OpeningCurtainProps> = ({
               </div>
             )}
 
-            {/* INTERACTIVE HAND-TIED 3D SATIN BOW: physically drops down with asymmetric silk gravity! */}
-            <motion.button
-              type="button"
-              onClick={handleOpen}
-              onKeyDown={handleKeyDown}
-              aria-label="Tap the bow to open the wedding invitation"
-              className="pointer-events-auto relative z-30 w-[280px] sm:w-[375px] md:w-[420px] aspect-[860/600] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69F76] rounded-full group cursor-pointer will-change-transform"
-              whileHover={!opening ? { scale: 1.035 } : undefined}
-              whileTap={!opening ? { scale: 0.97 } : undefined}
-              initial={{ y: 0, rotate: 0 }}
-              animate={
-                opening
-                  ? { y: [0, 36, 56], rotate: [0, 2.5, 1] }
-                  : { y: 0, rotate: 0 }
-              }
-              transition={{ duration: 1.05, times: [0, 0.42, 1], ease: silkEase }}
-            >
-              {/* Soft grounded contact shadow cast onto the silk */}
-              <motion.div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-[18%] top-[34%] bottom-[20%] rounded-full bg-[#4A1738]/24 blur-xl"
-                initial={{ opacity: 1 }}
-                animate={{ opacity: opening ? 0 : 1 }}
-                transition={{ duration: 0.55, delay: opening ? 0.32 : 0 }}
-              />
-
-              {/* Layer 1: Left Flowing Rippled Swallowtail — stretches down gracefully on pull! */}
-              <motion.img
-                src={bowTailLeft}
-                alt=""
-                draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
-                style={{ transformOrigin: '48% 52%' }}
-                initial={{ x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }}
+            {/* Vertical alignment wrapper: positions knot center (33.2% down the 830x770 bow) squarely over the ribbon row */}
+            <div className="relative translate-y-[16.8%] pointer-events-none">
+              {/* INTERACTIVE HAND-TIED STUDIO DUCHESS SATIN BOW */}
+              <motion.button
+                type="button"
+                onClick={handleOpen}
+                onKeyDown={handleKeyDown}
+                aria-label="Tap the bow to open the wedding invitation"
+                className="pointer-events-auto relative z-30 w-[268px] sm:w-[336px] md:w-[376px] aspect-[830/770] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69F76] rounded-full group cursor-pointer will-change-transform"
+                style={{
+                  filter: 'drop-shadow(0 9px 14px rgba(68, 18, 44, 0.28))',
+                }}
+                whileHover={!opening ? { scale: 1.03 } : undefined}
+                whileTap={!opening ? { scale: 0.97 } : undefined}
+                initial={{ y: 0, rotate: 0 }}
                 animate={
                   opening
-                    ? {
-                        x: [0, -8, -68],
-                        y: [0, 18, 92],
-                        rotate: [0, 5, 18],
-                        scaleY: [1, 1.14, 1.05],
-                        opacity: [1, 1, 0],
-                      }
-                    : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
+                    ? { y: [0, 34, 54], rotate: [0, 2.2, 0.8] }
+                    : { y: 0, rotate: 0 }
                 }
-                transition={{ duration: 1.1, times: [0, 0.42, 1], ease: silkEase }}
-              />
-
-              {/* Layer 2: Right Flowing Rippled Swallowtail — slightly deeper gravity drop matching reference! */}
-              <motion.img
-                src={bowTailRight}
-                alt=""
-                draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
-                style={{ transformOrigin: '52% 52%' }}
-                initial={{ x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }}
-                animate={
-                  opening
-                    ? {
-                        x: [0, 10, 68],
-                        y: [0, 26, 98],
-                        rotate: [0, -7, -18],
-                        scaleY: [1, 1.18, 1.06],
-                        opacity: [1, 1, 0],
-                      }
-                    : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
-                }
-                transition={{ duration: 1.1, times: [0, 0.42, 1], ease: silkEase }}
-              />
-
-              {/* Layer 3: Left Hand-Tied Wing Loop — lifts & bends up softly on pull, then sweeps out! */}
-              <motion.img
-                src={bowLoopLeft}
-                alt=""
-                draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
-                style={{ transformOrigin: '48% 49%' }}
-                initial={{ x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }}
-                animate={
-                  opening
-                    ? {
-                        x: [0, -8, -158],
-                        y: [0, -8, 18],
-                        rotate: [0, 8, -18],
-                        scaleX: [1, 1.04, 1.26],
-                        scaleY: [1, 1.08, 0.72],
-                        opacity: [1, 1, 0],
-                      }
-                    : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
-                }
-                transition={{ duration: 1.08, times: [0, 0.4, 1], ease: silkEase }}
-              />
-
-              {/* Layer 4: Right Hand-Tied Wing Loop — droops gently downward on pull, then sweeps out! */}
-              <motion.img
-                src={bowLoopRight}
-                alt=""
-                draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
-                style={{ transformOrigin: '52% 49%' }}
-                initial={{ x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }}
-                animate={
-                  opening
-                    ? {
-                        x: [0, 4, 158],
-                        y: [0, 14, 28],
-                        rotate: [0, 12, 24],
-                        scaleX: [1, 1.02, 1.26],
-                        scaleY: [1, 1.1, 0.72],
-                        opacity: [1, 1, 0],
-                      }
-                    : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
-                }
-                transition={{ duration: 1.08, times: [0, 0.4, 1], ease: silkEase }}
-              />
-
-              {/* Layer 5: Diagonal Hand-Tied Center Satin Knot (pulls taut, then untwists!) */}
-              <motion.img
-                src={bowKnot}
-                alt=""
-                draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
-                style={{ transformOrigin: '50% 50%' }}
-                initial={{ scale: 1, rotate: 0, y: 0, opacity: 1 }}
-                animate={
-                  opening
-                    ? {
-                        scale: [1, 0.94, 0.78],
-                        rotate: [0, -6, 18],
-                        y: [0, 4, -10],
-                        opacity: [1, 1, 0],
-                      }
-                    : { scale: 1, rotate: 0, y: 0, opacity: 1 }
-                }
-                transition={{ duration: 0.96, times: [0, 0.42, 1], ease: silkEase }}
-              />
-
-              {/* Layer 6: Swinging 3D Antique Gold & Ruby Chandbali Latkan with realistic pendulum lag! */}
-              <motion.div
-                className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[55.5%] w-[17.5%] aspect-[150/190] will-change-transform"
-                initial={{ y: 0, rotate: 0, opacity: 1, scale: 1 }}
-                animate={
-                  opening
-                    ? { y: [0, 24, 68], rotate: [0, -8, 12], opacity: [1, 1, 0], scale: [1, 1, 0.88] }
-                    : { y: 0, rotate: 0, opacity: 1, scale: 1 }
-                }
-                transition={{ duration: 1.02, times: [0, 0.44, 1], ease: silkEase }}
+                transition={{ duration: 1.06, times: [0, 0.42, 1], ease: silkEase }}
               >
-                <div className="h-full w-full animate-sway" style={{ transformOrigin: 'top center' }}>
-                  <img
-                    src={goldLatkan}
-                    alt=""
-                    draggable={false}
-                    className="h-full w-full object-contain drop-shadow-[0_6px_12px_rgba(68,22,52,0.34)]"
-                  />
-                </div>
-              </motion.div>
-            </motion.button>
+                {/* Layer 1: Left Flowing Satin Swallowtail */}
+                <motion.img
+                  src={bowTailLeft}
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
+                  style={{ transformOrigin: '45% 44%' }}
+                  initial={{ x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }}
+                  animate={
+                    opening
+                      ? {
+                          x: [0, -8, -68],
+                          y: [0, 16, 92],
+                          rotate: [0, 4, 16],
+                          scaleY: [1, 1.1, 1.04],
+                          opacity: [1, 1, 0],
+                        }
+                      : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
+                  }
+                  transition={{ duration: 1.1, times: [0, 0.42, 1], ease: silkEase }}
+                />
+
+                {/* Layer 2: Right Flowing Satin Swallowtail */}
+                <motion.img
+                  src={bowTailRight}
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
+                  style={{ transformOrigin: '55% 44%' }}
+                  initial={{ x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }}
+                  animate={
+                    opening
+                      ? {
+                          x: [0, 10, 68],
+                          y: [0, 22, 98],
+                          rotate: [0, -5, -16],
+                          scaleY: [1, 1.12, 1.04],
+                          opacity: [1, 1, 0],
+                        }
+                      : { x: 0, y: 0, rotate: 0, scaleY: 1, opacity: 1 }
+                  }
+                  transition={{ duration: 1.1, times: [0, 0.42, 1], ease: silkEase }}
+                />
+
+                {/* Layer 3: Left Pillowy Duchess Satin Loop */}
+                <motion.img
+                  src={bowLoopLeft}
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
+                  style={{ transformOrigin: '45% 33%' }}
+                  initial={{ x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }}
+                  animate={
+                    opening
+                      ? {
+                          x: [0, -8, -158],
+                          y: [0, -6, 18],
+                          rotate: [0, 7, -16],
+                          scaleX: [1, 1.04, 1.24],
+                          scaleY: [1, 1.06, 0.74],
+                          opacity: [1, 1, 0],
+                        }
+                      : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
+                  }
+                  transition={{ duration: 1.08, times: [0, 0.4, 1], ease: silkEase }}
+                />
+
+                {/* Layer 4: Right Pillowy Duchess Satin Loop */}
+                <motion.img
+                  src={bowLoopRight}
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
+                  style={{ transformOrigin: '55% 33%' }}
+                  initial={{ x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }}
+                  animate={
+                    opening
+                      ? {
+                          x: [0, 4, 158],
+                          y: [0, 12, 28],
+                          rotate: [0, 10, 22],
+                          scaleX: [1, 1.02, 1.24],
+                          scaleY: [1, 1.08, 0.74],
+                          opacity: [1, 1, 0],
+                        }
+                      : { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, opacity: 1 }
+                  }
+                  transition={{ duration: 1.08, times: [0, 0.4, 1], ease: silkEase }}
+                />
+
+                {/* Layer 5: Photographed Antique-Gold & Ruby Chandbali Latkan (tucked right under knot!) */}
+                <motion.div
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[40.5%] w-[15%] aspect-[280/760] will-change-transform"
+                  initial={{ y: 0, rotate: 0, opacity: 1, scale: 1 }}
+                  animate={
+                    opening
+                      ? { y: [0, 22, 66], rotate: [0, -8, 12], opacity: [1, 1, 0], scale: [1, 1, 0.88] }
+                      : { y: 0, rotate: 0, opacity: 1, scale: 1 }
+                  }
+                  transition={{ duration: 1.02, times: [0, 0.44, 1], ease: silkEase }}
+                >
+                  <div className="h-full w-full animate-sway" style={{ transformOrigin: 'top center' }}>
+                    <img
+                      src={goldLatkan}
+                      alt=""
+                      draggable={false}
+                      className="h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(68,22,52,0.28)]"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* Layer 6: Hand-Tied Pleated Center Satin Knot (sits cleanly on top covering seam & latkan pin!) */}
+                <motion.img
+                  src={bowKnot}
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain will-change-transform"
+                  style={{ transformOrigin: '50% 33%' }}
+                  initial={{ scale: 1, rotate: 0, y: 0, opacity: 1 }}
+                  animate={
+                    opening
+                      ? {
+                          scale: [1, 0.94, 0.78],
+                          rotate: [0, -5, 16],
+                          y: [0, 4, -10],
+                          opacity: [1, 1, 0],
+                        }
+                      : { scale: 1, rotate: 0, y: 0, opacity: 1 }
+                  }
+                  transition={{ duration: 0.96, times: [0, 0.42, 1], ease: silkEase }}
+                />
+              </motion.button>
+            </div>
           </div>
 
-          {/* Whisper-refined bare italic cue below the bow */}
+          {/* Whisper-refined bare italic cue below the swallowtails */}
           <motion.div
-            className="pointer-events-none absolute inset-x-0 top-[71%] sm:top-[73%] z-20 flex justify-center"
+            className="pointer-events-none absolute inset-x-0 top-[76%] sm:top-[78%] z-20 flex justify-center"
             initial={{ opacity: 0, y: 8 }}
             animate={{
               opacity: opening ? 0 : 1,
