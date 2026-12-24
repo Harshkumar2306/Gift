@@ -69,17 +69,17 @@ export interface WeddingConfig {
  */
 export const weddingConfig: WeddingConfig = {
   bride: {
-    firstName: 'Harsh',
-    fullName: 'Harsh',
+    firstName: 'Sweety',
+    fullName: 'Sweety',
     parents: 'सुपुत्री — श्रीमती सुनीता एवं श्री राजेश शर्मा',
   },
   groom: {
-    firstName: 'Z',
-    fullName: 'Z',
+    firstName: 'Manish',
+    fullName: 'Manish',
     parents: 'सुपुत्र — श्रीमती मीरा एवं श्री विक्रम मल्होत्रा',
   },
-  monogram: 'H & Z',
-  hashtag: '#HarshWedsZ',
+  monogram: 'S & M',
+  hashtag: '#SweetyWedsManish',
   sacredTopText: 'शुभ विवाह',
   heroBlessingText: '|| श्री गणेशाय नमः ||',
   weddingDateISO: '2027-03-09T11:00:00+05:30',
@@ -97,7 +97,7 @@ export const weddingConfig: WeddingConfig = {
   conciergePhoneDisplay: '+91 98765 43210',
   familyHostLine: 'बड़ों के आशीर्वाद एवं अपनों के स्नेह के साथ',
   welcomeNote:
-    'बड़ों के आशीर्वाद एवं हर्षोल्लास के साथ, हम आपको और आपके परिवार को महागामा, झारखंड स्थित टॉप इन होटल में हर्ष और Z के शुभ विवाह समारोह में सादर आमंत्रित करते हैं। खुशियाँ, संगीत, पावन रस्में और अनमोल यादें आपका इंतज़ार कर रही हैं।',
+    'बड़ों के आशीर्वाद एवं हर्षोल्लास के साथ, हम आपको और आपके परिवार को महागामा, झारखंड स्थित टॉप इन होटल में स्वीटी और मनीष के शुभ विवाह समारोह में सादर आमंत्रित करते हैं। खुशियाँ, संगीत, पावन रस्में और अनमोल यादें आपका इंतज़ार कर रही हैं।',
   stayNote:
     'मार्च की शुरुआत में महागामा का मौसम सुहावना रहता है। कृपया सभी कार्यक्रमों के लिए समय से पहले पधारें एवं आरामदायक पारंपरिक परिधान चुनें।',
   events: [
