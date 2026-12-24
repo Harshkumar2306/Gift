@@ -92,9 +92,9 @@ export const weddingConfig: WeddingConfig = {
   venueFullAddress: 'Near Mahagama Thana, Kusma, Mahagama, Jharkhand 814154, India',
   venueMapUrl: 'https://maps.app.goo.gl/J8YBdUHYJiyhGACU6?g_st=aw',
   customMusicUrl: '/audio/teri-ore.mp3',
-  rsvpWhatsApp: '919876543210',
+  rsvpWhatsApp: '917543915935',
   conciergeName: 'शर्मा परिवार · अतिथि सत्कार सेवा',
-  conciergePhoneDisplay: '+91 98765 43210',
+  conciergePhoneDisplay: '+91 75439 15935',
   familyHostLine: 'बड़ों के आशीर्वाद एवं अपनों के स्नेह के साथ',
   welcomeNote:
     'बड़ों के आशीर्वाद एवं हर्षोल्लास के साथ, हम आपको और आपके परिवार को महागामा, झारखंड स्थित टॉप इन होटल में स्वीटी और मनीष के शुभ विवाह समारोह में सादर आमंत्रित करते हैं। खुशियाँ, संगीत, पावन रस्में और अनमोल यादें आपका इंतज़ार कर रही हैं।',
